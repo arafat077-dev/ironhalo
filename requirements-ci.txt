@@ -1,0 +1,7 @@
+# Enough to run the tests and the scenario evaluation (no detector, no GPU).
+numpy
+pyyaml
+pytest
+paho-mqtt>=2.0
+google-genai
+opencv-python-headless

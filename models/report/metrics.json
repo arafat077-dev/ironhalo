@@ -1,0 +1,175 @@
+{
+  "model": "/content/drive/MyDrive/IronHalo/runs/ironhalo_v2/weights/best.pt",
+  "split": "test",
+  "imgsz": 640,
+  "classes": {
+    "person": {
+      "precision": 0.904,
+      "recall": 0.558,
+      "mAP50": 0.649,
+      "mAP50_95": 0.418,
+      "test_images": 994
+    },
+    "excavator": {
+      "precision": 0.888,
+      "recall": 0.838,
+      "mAP50": 0.885,
+      "mAP50_95": 0.584,
+      "test_images": 876
+    },
+    "bulldozer": {
+      "precision": 0.995,
+      "recall": 0.949,
+      "mAP50": 0.97,
+      "mAP50_95": 0.817,
+      "test_images": 623
+    },
+    "forklift": {
+      "precision": 0.738,
+      "recall": 0.774,
+      "mAP50": 0.761,
+      "mAP50_95": 0.58,
+      "test_images": 89
+    },
+    "other_machine": {
+      "precision": 0.896,
+      "recall": 0.913,
+      "mAP50": 0.935,
+      "mAP50_95": 0.782,
+      "test_images": 623
+    }
+  },
+  "baseline": {
+    "person": {
+      "precision": 0.756,
+      "recall": 0.468,
+      "mAP50": 0.549,
+      "mAP50_95": 0.331
+    }
+  },
+  "dataset": {
+    "per_split": {
+      "train": {
+        "images": 8069,
+        "person": 6789,
+        "bulldozer": 1245,
+        "excavator": 1782,
+        "other_machine": 4023,
+        "forklift": 275
+      },
+      "val": {
+        "images": 2062,
+        "person": 2083,
+        "bulldozer": 373,
+        "other_machine": 1172,
+        "excavator": 876,
+        "forklift": 42
+      },
+      "test": {
+        "images": 1122,
+        "person": 1478,
+        "bulldozer": 197,
+        "other_machine": 566,
+        "excavator": 488,
+        "forklift": 31
+      }
+    },
+    "dropped_boxes": {
+      "helmet": 6165,
+      "vest": 7872,
+      "boots": 9789,
+      "gloves": 2213,
+      "tower_crane": 235,
+      "no_gloves": 1042,
+      "no_helmet": 813,
+      "no_vest": 567,
+      "goggles": 751,
+      "no_goggle": 347,
+      "no_boots": 747
+    },
+    "leaked_train_images_removed": {
+      "workers": 727,
+      "bulldozers": 109,
+      "excavators": 869,
+      "acid": 35,
+      "construction-ppe": 1
+    },
+    "classes": [
+      "person",
+      "excavator",
+      "bulldozer",
+      "forklift",
+      "other_machine"
+    ]
+  },
+  "sources": {
+    "workers": {
+      "labels_classes": [
+        "person"
+      ],
+      "images": {
+        "train": 2486,
+        "val": 302,
+        "test": 157
+      }
+    },
+    "bulldozers": {
+      "labels_classes": [
+        "excavator",
+        "bulldozer",
+        "other_machine"
+      ],
+      "images": {
+        "train": 827,
+        "val": 260,
+        "test": 128
+      }
+    },
+    "excavators": {
+      "labels_classes": [
+        "person",
+        "excavator"
+      ],
+      "images": {
+        "train": 504,
+        "val": 391,
+        "test": 253
+      }
+    },
+    "acid": {
+      "labels_classes": [
+        "person",
+        "excavator",
+        "bulldozer",
+        "other_machine"
+      ],
+      "images": {
+        "train": 3454,
+        "val": 998,
+        "test": 495
+      }
+    },
+    "construction-ppe": {
+      "labels_classes": [
+        "person",
+        "forklift"
+      ],
+      "images": {
+        "train": 798,
+        "test": 89,
+        "val": 111
+      }
+    }
+  },
+  "overall": {
+    "mAP50": 0.834,
+    "mAP50_95": 0.634,
+    "precision": 0.907,
+    "recall": 0.785
+  },
+  "speed": {
+    "ms_per_image": 15.8,
+    "fps": 63.2,
+    "device": "NVIDIA L4"
+  }
+}

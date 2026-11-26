@@ -1,0 +1,12 @@
+[theme]
+base = "dark"
+primaryColor = "#F59E0B"
+
+[server]
+headless = true
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"

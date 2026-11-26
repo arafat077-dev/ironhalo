@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use IronHalo, please cite it as below."
+title: "IronHalo: Agentic AIoT Machinery Collision Prevention"
+type: software
+authors:
+  - given-names: Mohammad
+    family-names: Arafat
+    affiliation: Sejong University
+  - given-names: Mahmud
+    family-names: Rakib
+    affiliation: Sejong University
+version: 1.0.0
+date-released: 2026-12-14
+license: MIT
+repository-code: "https://github.com/arafat077-dev/ironhalo"
+keywords:
+  - construction safety
+  - collision prevention
+  - object detection
+  - YOLO
+  - agentic AI
+  - MQTT
+  - IoT

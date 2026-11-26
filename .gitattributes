@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.bat text eol=crlf
+*.pt binary
+*.bin binary
+*.png binary
+*.jpg binary
+*.ipynb linguist-documentation

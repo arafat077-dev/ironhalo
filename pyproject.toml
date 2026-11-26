@@ -1,0 +1,17 @@
+[project]
+name = "ironhalo"
+version = "1.0.0"
+description = "Agentic AIoT machinery collision prevention for construction sites"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Mohammad Arafat" }, { name = "Mahmud Rakib" }]
+keywords = ["construction-safety", "yolo", "agentic-ai", "mqtt", "iot"]
+# Runtime dependencies are listed in requirements.txt (full) and requirements-ci.txt (tests only).
+
+[tool.ruff]
+line-length = 130
+extend-exclude = ["notebooks"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]

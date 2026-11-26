@@ -1,0 +1,71 @@
+# IronHalo settings. Every threshold the system uses lives here, so behaviour can be
+# tuned without touching code.
+
+# ---- Perception -----------------------------------------------------------------
+model: models/best_openvino_model   # our trained YOLO26s, OpenVINO format (fast on Intel CPUs);
+                                    # models/best.pt is the same model in PyTorch format
+tracker: bytetrack.yaml    # ByteTrack, built into Ultralytics
+conf: 0.35                 # minimum detection confidence
+imgsz: 640
+
+# Track memory: when the detector briefly loses an object (dust, a rear view, a worker
+# behind the bucket), keep its last known box for a short time instead of assuming it left.
+# Missing a machine for a second is far more likely than a 20-tonne machine vanishing, so
+# for safety the system keeps it. Held boxes are drawn thin and labelled "(held)".
+memory:
+  person_s: 1.0
+  machine_s: 5.0
+
+# Model class name -> role. Only the roles "person" and "machine" matter to the risk
+# logic; any other class is ignored.
+class_roles:
+  person: person
+  worker: person
+  human: person
+  excavator: machine
+  bulldozer: machine
+  forklift: machine
+  other_machine: machine
+  truck: machine           # the stock COCO model often calls an excavator a "truck"
+
+# ---- Distance on the ground -------------------------------------------------------
+geometry:
+  # Without calibration, a worker's own height is the ruler: a person is ~1.7 m tall,
+  # so their box height in pixels gives pixels-per-metre at the spot where they stand.
+  person_height_m: 1.7
+  # With calibration (scripts/calibrate.py), a homography maps image points on the
+  # ground to real metres. Optional; set by --calibration on run.py.
+  calibration_file: null
+
+# ---- Risk levels ------------------------------------------------------------------
+risk:
+  caution_m: 10.0
+  danger_m: 5.0
+  critical_m: 2.0
+  ttc_danger_s: 3.0        # time-to-collision thresholds (seconds)
+  ttc_critical_s: 1.5
+  history_s: 1.0           # how much track history is used to measure speed
+  min_closing_mps: 0.3     # slower than this does not count as approaching
+  predict_s: 5.0           # how far ahead the agent's path prediction looks
+
+rules:
+  # Hysteresis: escalation is immediate, but the level only drops after this many
+  # consecutive calmer frames, so alarms do not flicker.
+  clear_frames: 15
+
+# ---- IoT layer, storage, agent ------------------------------------------------------
+mqtt:
+  host: 127.0.0.1
+  port: 1883
+  prefix: ironhalo
+telemetry_every: 3         # publish a distance sample every N frames
+db_path: data/ironhalo.db
+live_dir: data/live        # latest frame + state, read by the dashboard
+
+agent:
+  mode: auto               # auto = Gemini if GEMINI_API_KEY is set, else the offline policy
+  model: gemini-3.5-flash-lite
+  # Free-tier keys have small per-model rate limits. If the model above is rate-limited
+  # (HTTP 429), the agent tries these in order; models your key lacks are skipped.
+  fallback_models: [gemini-3.1-flash-lite, gemini-2.5-flash-lite, gemini-2.5-flash]
+  timeout_s: 20

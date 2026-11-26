@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Secrets: never commit
+.env
+.streamlit/secrets.toml
+
+# Generated at run time
+runs/
+data/
+datasets/
+
+# Large or third-party media (see videos/README.md)
+videos/*
+!videos/README.md
+
+# Pretrained weights are downloaded on demand; our trained model in models/ is kept
+*.pt
+!models/
+!models/**
+models/report/person_check.jpg   # old round-1 figure
+
+# OS
+.DS_Store
+Thumbs.db

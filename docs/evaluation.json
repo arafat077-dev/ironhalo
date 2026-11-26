@@ -1,0 +1,244 @@
+[
+  {
+    "scenario": "approach",
+    "levels": [
+      "CAUTION",
+      "DANGER",
+      "CRITICAL"
+    ],
+    "agent_actions": [
+      "ALERT",
+      "SLOW_DOWN",
+      "REPORT_INCIDENT"
+    ],
+    "commands": [
+      [
+        "RESET",
+        "pipeline"
+      ],
+      [
+        "SLOW",
+        "agent"
+      ],
+      [
+        "STOP",
+        "rules"
+      ]
+    ],
+    "stopped": true,
+    "first_warning_t": 2.6,
+    "stop_t": 4.1,
+    "stop_distance_m": 3.75,
+    "reach_t": 5.4,
+    "warning_lead_s": 2.8,
+    "min_distance_m": 0.1,
+    "alerts": 5,
+    "incidents": 1,
+    "approvals": [],
+    "final_machine_state": "STOPPED",
+    "step_ms_mean": 0.1155,
+    "step_ms_p95": 0.1817,
+    "checks": {
+      "levels": true,
+      "stop": true,
+      "agent": true
+    },
+    "passed": true
+  },
+  {
+    "scenario": "walk_past",
+    "levels": [],
+    "agent_actions": [],
+    "commands": [
+      [
+        "RESET",
+        "pipeline"
+      ]
+    ],
+    "stopped": false,
+    "first_warning_t": null,
+    "stop_t": null,
+    "stop_distance_m": null,
+    "reach_t": null,
+    "warning_lead_s": null,
+    "min_distance_m": 12.0,
+    "alerts": 0,
+    "incidents": 0,
+    "approvals": [],
+    "final_machine_state": "RUNNING",
+    "step_ms_mean": 0.1543,
+    "step_ms_p95": 0.2017,
+    "checks": {
+      "levels": true,
+      "stop": true,
+      "agent": true
+    },
+    "passed": true
+  },
+  {
+    "scenario": "caution_pass",
+    "levels": [
+      "CAUTION",
+      "SAFE"
+    ],
+    "agent_actions": [
+      "NO_ACTION",
+      "NO_ACTION"
+    ],
+    "commands": [
+      [
+        "RESET",
+        "pipeline"
+      ]
+    ],
+    "stopped": false,
+    "first_warning_t": null,
+    "stop_t": null,
+    "stop_distance_m": null,
+    "reach_t": null,
+    "warning_lead_s": null,
+    "min_distance_m": 8.0,
+    "alerts": 0,
+    "incidents": 0,
+    "approvals": [],
+    "final_machine_state": "RUNNING",
+    "step_ms_mean": 0.1555,
+    "step_ms_p95": 0.1974,
+    "checks": {
+      "levels": true,
+      "stop": true,
+      "agent": true
+    },
+    "passed": true
+  },
+  {
+    "scenario": "stand_near",
+    "levels": [
+      "DANGER",
+      "CAUTION",
+      "SAFE"
+    ],
+    "agent_actions": [
+      "ALERT",
+      "NO_ACTION",
+      "NO_ACTION"
+    ],
+    "commands": [
+      [
+        "RESET",
+        "pipeline"
+      ]
+    ],
+    "stopped": false,
+    "first_warning_t": 0.0,
+    "stop_t": null,
+    "stop_distance_m": null,
+    "reach_t": null,
+    "warning_lead_s": null,
+    "min_distance_m": 4.0,
+    "alerts": 1,
+    "incidents": 0,
+    "approvals": [],
+    "final_machine_state": "RUNNING",
+    "step_ms_mean": 0.1299,
+    "step_ms_p95": 0.186,
+    "checks": {
+      "levels": true,
+      "stop": true,
+      "agent": true
+    },
+    "passed": true
+  },
+  {
+    "scenario": "retreat",
+    "levels": [
+      "CRITICAL",
+      "DANGER",
+      "CAUTION",
+      "SAFE"
+    ],
+    "agent_actions": [
+      "REPORT_INCIDENT",
+      "ALERT",
+      "NO_ACTION",
+      "REQUEST_RESUME"
+    ],
+    "commands": [
+      [
+        "RESET",
+        "pipeline"
+      ],
+      [
+        "STOP",
+        "rules"
+      ]
+    ],
+    "stopped": true,
+    "first_warning_t": 0.0,
+    "stop_t": 0.0,
+    "stop_distance_m": 1.5,
+    "reach_t": null,
+    "warning_lead_s": null,
+    "min_distance_m": 1.5,
+    "alerts": 3,
+    "incidents": 1,
+    "approvals": [
+      "pending"
+    ],
+    "final_machine_state": "STOPPED",
+    "step_ms_mean": 0.1041,
+    "step_ms_p95": 0.1452,
+    "checks": {
+      "levels": true,
+      "stop": true,
+      "agent": true
+    },
+    "passed": true
+  },
+  {
+    "scenario": "two_workers",
+    "levels": [
+      "CAUTION",
+      "DANGER",
+      "CRITICAL"
+    ],
+    "agent_actions": [
+      "NO_ACTION",
+      "SLOW_DOWN",
+      "REPORT_INCIDENT"
+    ],
+    "commands": [
+      [
+        "RESET",
+        "pipeline"
+      ],
+      [
+        "SLOW",
+        "agent"
+      ],
+      [
+        "STOP",
+        "rules"
+      ]
+    ],
+    "stopped": true,
+    "first_warning_t": 4.1,
+    "stop_t": 5.67,
+    "stop_distance_m": 2.85,
+    "reach_t": null,
+    "warning_lead_s": null,
+    "min_distance_m": 1.04,
+    "alerts": 4,
+    "incidents": 1,
+    "approvals": [],
+    "final_machine_state": "STOPPED",
+    "step_ms_mean": 0.2041,
+    "step_ms_p95": 0.2559,
+    "checks": {
+      "levels": true,
+      "stop": true,
+      "agent": true
+    },
+    "passed": true
+  }
+]

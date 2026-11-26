@@ -1,0 +1,28 @@
+description: Ultralytics YOLO26s model trained on /content/data/merged/data.yaml
+author: Ultralytics
+date: "2026-11-26T15:49:03.623327+00:00"
+version: "8.4.219"
+license: AGPL-3.0 License (https://ultralytics.com/license)
+docs: https://docs.ultralytics.com
+stride: 32
+task: detect
+head: Detect
+batch: 1
+imgsz:
+- 640
+- 640
+names:
+  0: person
+  1: excavator
+  2: bulldozer
+  3: forklift
+  4: other_machine
+args:
+  data: null
+  batch: 1
+  fraction: 1.0
+  quantize: null
+  nms: null
+  dynamic: false
+channels: 3
+end2end: false
